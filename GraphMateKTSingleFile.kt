@@ -495,7 +495,7 @@ abstract class BaseGraph<T : Any>(
                     node2IdOrNull(it)
                         ?: error(
                             """target '$target' not found in graph. Target must be added to the graph before a search
-                            is performed if the graph is sparse, which it often will be if connectWithRule is used."""
+                            is performed if connectWithRule is used."""
                         )
                 }
             }
@@ -1289,6 +1289,17 @@ class Grid(val width: Int, val height: Int, initWithDatalessTiles: Boolean = tru
             }
         }
     }
+
+    /** Create a new grid with the same tiles as the original. Edges and other properties are not copied. */
+    fun copy() = this.let { g ->
+        Grid(width, height, false).apply {
+            g.nodes().forEach { addNode(it) }
+        }
+    }
+
+    /** Grids are equal if they have the same tiles. Edges, rules and search results are ignored. */
+    override fun equals(other: Any?) = other is Grid && nodes == other.nodes
+    override fun hashCode() = nodes.hashCode()
 
     /** Print the content of the grid, tile by tile, to the standard error stream*/
     override fun print() {

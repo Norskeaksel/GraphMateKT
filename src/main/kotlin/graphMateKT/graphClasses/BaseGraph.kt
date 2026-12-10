@@ -358,7 +358,7 @@ abstract class BaseGraph<T : Any>(
                     node2IdOrNull(it)
                         ?: error(
                             """target '$target' not found in graph. Target must be added to the graph before a search
-                            is performed if the graph is sparse, which it often will be if connectWithRule is used."""
+                            is performed if connectWithRule is used."""
                         )
                 }
             }

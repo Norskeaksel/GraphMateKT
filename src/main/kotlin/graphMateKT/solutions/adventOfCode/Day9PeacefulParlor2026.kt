@@ -182,9 +182,3 @@ private fun findPotentialPipes(
     }
     works
 }
-
-private fun Grid.copy() = this.let { g ->
-    Grid(width, height, false).apply {
-        g.nodes().forEach { addNode(it) }
-    }
-}
