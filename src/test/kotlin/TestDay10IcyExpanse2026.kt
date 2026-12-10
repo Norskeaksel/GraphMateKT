@@ -24,7 +24,7 @@ class Day10IcyExpanse2026Test {
         }
     }
 
-    /s@Test
+    /*@Test
     fun Day10IcyExpanse2026Part2b() {
         val expectedOutput = -1L
         File("src/test/SampleInput/Day10IcyExpanse2026/input2").inputStream().use {
